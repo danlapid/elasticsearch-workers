@@ -94,12 +94,44 @@ const HTML = `
       resultsDiv.innerHTML = '';
       
       if (data.hits && data.hits.hits) {
+        resultsDiv.innerHTML = '<p><strong>Found ' + data.hits.total.value + ' results</strong></p>';
         data.hits.hits.forEach(hit => {
+          const source = hit._source;
           const div = document.createElement('div');
           div.className = 'result-item';
-          div.innerHTML = '<strong>' + (hit._source.name || 'Unknown') + '</strong><br>' +
-                         (hit._source.abbreviated_name ? 'Abbreviated: ' + hit._source.abbreviated_name + '<br>' : '') +
-                         (hit._source.alternative_names ? 'Alternatives: ' + hit._source.alternative_names.join(', ') : '');
+          
+          let html = '<h3>' + (source.name || 'Unknown') + '</h3>';
+          
+          if (source.abbreviated_name) {
+            html += '<p><strong>Known as:</strong> ' + source.abbreviated_name + '</p>';
+          }
+          
+          if (source.alternative_names) {
+            html += '<p><strong>Alternative names:</strong> ' + source.alternative_names + '</p>';
+          }
+          
+          if (source.birth_year || source.death_year) {
+            html += '<p><strong>Years:</strong> ' + 
+                    (source.birth_year || '?') + ' - ' + 
+                    (source.death_year || 'present') + '</p>';
+          }
+          
+          if (source.attributes && source.attributes.length > 0) {
+            html += '<p><strong>Nationality:</strong> ' + 
+                    source.attributes.map(attr => attr.label).join(', ') + '</p>';
+          }
+          
+          // Show compositions count
+          if (source.compositions_mtm_set && source.compositions_mtm_set.length > 0) {
+            html += '<p><strong>Compositions:</strong> ' + source.compositions_mtm_set.length + ' works</p>';
+          }
+          
+          // Show arrangements count
+          if (source.arrangements_mtm_set && source.arrangements_mtm_set.length > 0) {
+            html += '<p><strong>Arrangements:</strong> ' + source.arrangements_mtm_set.length + ' works</p>';
+          }
+          
+          div.innerHTML = html;
           resultsDiv.appendChild(div);
         });
       } else {
