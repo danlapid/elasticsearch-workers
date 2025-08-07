@@ -10,5 +10,10 @@
 	"observability": {
 		"enabled": true
 	},
-	"compatibility_flags": ["nodejs_compat", "expose_global_message_channel"]
+	"tail_consumers": [
+		{
+			"service": "esearch-worker"
+		}
+	],
+	"compatibility_flags": ["nodejs_compat", "expose_global_message_channel", "enable_nodejs_http_modules"]
 }
