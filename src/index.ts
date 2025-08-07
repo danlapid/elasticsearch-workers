@@ -54,10 +54,10 @@ try {
 import { Pool, buildConnector } from 'undici'
 export default {
   async tail(events: any) {
-    console.log("Tail events: ", events);
+    console.log("Tail events: ", JSON.stringify(events[0].logs));
   },
   async fetch(request: Request): Promise<Response> {
-    const url = 'https://omdex-search-b36c23.es.us-east-1.aws.elastic.cloud:443'
+    const url = 'https://google.com:443'
     const connector = buildConnector({})
     const pool = new Pool(url, { connect: connector })
     const body = await pool.request({

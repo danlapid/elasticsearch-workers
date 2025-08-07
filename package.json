@@ -13,11 +13,9 @@
 		"@cloudflare/vitest-pool-workers": "^0.8.19",
 		"typescript": "^5.5.2",
 		"vitest": "~3.2.0",
-		"wrangler": "^4.27.0"
+		"wrangler": "4.27.0"
 	},
 	"dependencies": {
-		"@elastic/elasticsearch": "^9.0.3",
-		"@elastic/transport": "^9.0.1",
 		"undici": "^7.13.0"
 	}
 }
